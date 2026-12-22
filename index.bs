@@ -371,12 +371,13 @@ spec: RFC9651; urlPrefix: https://datatracker.ietf.org/doc/html/rfc9651#
     <ul>
       <li><dfn>The special value <code>*</code></dfn>, which represents every
       origin, or</li>
-      <li>A struct containing:</li>
-      <ul>
-        <li><dfn>expressions</dfn>, which is an ordered set of <a>permissions-source-expression</a></li>
-        <li><dfn>self-origin</dfn>, which is an [=origin=] or `null`</li>
-        <li><dfn>src-origin</dfn>, which is an [=origin=] or `null`</li>
-      </ul>
+      <li>A struct containing:
+        <ul>
+          <li><dfn>expressions</dfn>, which is an ordered set of <a>permissions-source-expression</a></li>
+          <li><dfn>self-origin</dfn>, which is an [=origin=] or `null`</li>
+          <li><dfn>src-origin</dfn>, which is an [=origin=] or `null`</li>
+        </ul>
+      </li>
     </ul>
     <p>A <dfn>permissions-source-expression</dfn> is a <a grammar>scheme-source</a>
     or a <a grammar>host-source</a>.</p>
@@ -818,7 +819,7 @@ partial interface HTMLIFrameElement {
 <section>
   <h2 id="reporting">Reporting</h2>
   <p><dfn>Permissions policy violation reports</dfn> indicate that some behavior
-  of the <a>Document</a> has <a>violated</a> a permissions policy. It is up to
+  of the {{Document}} has <a>violated</a> a permissions policy. It is up to
   the specification of each individual policy-controlled feature to define what
   it means to <dfn data-lt="violate|violation|violated">violate</dfn> that
   policy, and how to determine when such a violation has occurred.</p>
@@ -1406,28 +1407,19 @@ partial interface HTMLIFrameElement {
   </dl>
 </section>
 <section id="privacy" class="informative">
-  <h2 id="privacy-and-security">Privacy and Security</h2>
+  <h2 id="privacy-considerations" oldids="privacy-and-security">Privacy Considerations</h2>
   <p>This specification standardizes a mechanism for an embedding page to set a
-  policy which will be enforced on an embedded page. Similar to iframe
-  <{iframe/sandbox}>, this can be done without the express permission of the
-  embedded page, which means that behaviors of existing features can be changed
-  in published web sites, by embedding them in another document with an
-  appropriate container policy.</p>
-
-  <p>As such, the biggest privacy and security concerns are:</p>
-  <ul>
-    <li>Exposure of behavior in a cross-origin subframe to its embedder</li>
-    <li>Unanticipated behavior changes in subframes controlled by the
-    embedder</li>
-  </ul>
+  policy which will be enforced on an embedded page. As such, a primary privacy
+  concern is the exposure of behavior in a cross-origin subframe to its
+  embedder (or, conversely, exposure of the embedder's policy to an embedded
+  document).</p>
 
   <p>To a degree, these concerns are already present in the web platform, and
-  this specification attempts to at least not make them needlessly worse.</p>
-
-  <p>Security and privacy issues may also be caused by the design of individual
-  features, so care must be taken when integrating with this specification. This
-  section attempts to provide some guidance as to what kinds of behaviors could
-  cause such issues.</p>
+  this specification attempts to at least not make them needlessly worse.
+  Privacy issues may also be caused by the design of individual features, so
+  care must be taken when integrating with this specification. This section
+  attempts to provide some guidance as to what kinds of behaviors could cause
+  such issues.</p>
 
   <h3 id="privacy-expose-behavior">Exposure of cross-origin behavior</h3>
 
@@ -1448,10 +1440,38 @@ partial interface HTMLIFrameElement {
   applies. Only navigations caused by setting the `src` attribute of the
   `<iframe>` element will cause the <a>observable policy</a> to be updated.</p>
 
-  <h3 id="privacy-alter-behavior">Unanticipated behavior changes</h3>
+  <h3 id="privacy-expose-policy">Exposure of embedding policy</h3>
+
+  <p>Care has been taken to limit the information which a page can infer about
+  the behavior of cross-origin pages which it embeds. It may be possible in some
+  scenarios however, for the embedded page to infer information about its
+  embedder, by examining the policy which the embedder has enforced on it.</p>
+
+  <p>This is similar to the existing `document.fullscreenEnabled` property,
+  which can be used by the embedded document to infer whether its embedder has
+  granted it the ability to use the Fullscreen API. If this is only granted in
+  certain cases &mdash; when the user is logged in to the embedding site, for
+  instance &mdash; then the embedded site can learn something about the state of
+  its embedder.</p>
+</section>
+<section id="security" class="informative">
+  <h2 id="security-considerations">Security Considerations</h2>
+  <p>This specification standardizes a mechanism for an embedding page to set a
+  policy which will be enforced on an embedded page. Similar to iframe
+  <{iframe/sandbox}>, this can be done without the express permission of the
+  embedded page, which means that behaviors of existing features can be changed
+  in published web sites, by embedding them in another document with an
+  appropriate container policy.</p>
+
+  <p>Security issues may also be caused by the design of individual features, so
+  care must be taken when integrating with this specification. This section
+  attempts to provide some guidance as to what kinds of behaviors could cause
+  such issues.</p>
+
+  <h3 id="security-alter-behavior" oldids="privacy-alter-behavior">Unanticipated behavior changes</h3>
 
   <p>The Permissions Policy mechanism grants a document the ability to control
-  which features will and will not be availble in a subframe at the time it is
+  which features will and will not be available in a subframe at the time it is
   loaded. When a feature represents an existing, long-standing behavior of the
   web platform, this may mean that existing published content on the web was not
   written with the expectation that a particular API could fail.</p>
@@ -1505,20 +1525,6 @@ partial interface HTMLIFrameElement {
   disabled. Authors should attempt to make use of existing failure modes, when
   they exist, to increase the chance that existing content will already be
   correctly handling such failures.</p>
-
-  <h3 id="privacy-expose-policy">Exposure of embedding policy</h3>
-
-  <p>Care has been taken to limit the information which an page can infer about
-  the behavior of cross-origin pages which it embeds. It may be possible in some
-  scenarios however, for the embedded page to infer information about its
-  embedder, by examining the policy which the embedder has enforced on it.</p>
-
-  <p>This is similar to the existing `document.fullscreenEnabled` property,
-  which can be used by the embedded document to infer whether its embedder has
-  granted it the ability to use the Fullscreen API. If this is only granted in
-  certain cases &mdash; when the user is logged in to the embedding site, for
-  instance &mdash; then the embedded site can learn something about the state of
-  its embedder.</p>
 </section>
 <section>
   <h2 id="change-log">Change log</h2>
