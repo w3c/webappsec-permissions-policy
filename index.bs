@@ -109,21 +109,32 @@ spec: RFC9651; urlPrefix: https://datatracker.ietf.org/doc/html/rfc9651#
     not in others, even if those contain documents from the same origin.</p>
   </div>
   <div class="example">
-    <p>SecureCorp Inc. wants to completely disable use of the Geolocation API
-    within all [=Document/descendant navigables=] except for its own origin and
-    those whose origin is "<code>https://example.com</code>", even in the
-    presence of an attacker who can embed their own iframes on SecureCorp's
-    pages. It can do this by delivering the following HTTP response header to
-    define a restricted permissions policy for Geolocation:</p>
+    <p>SecureCorp Inc. wants to restrict geolocation in the iframes its
+    top-level document embeds directly. It serves that document from
+    <code>https://securecorp.example</code> with this HTTP response header:</p>
     <pre>
       <a http-header>Permissions-Policy</a>: geolocation=(self "https://example.com")</pre>
-    <p>The <a>allowlist</a> is a list of one or more origins, which can include
-    the application's origin, optionally with the keyword "<code>self</code>",
-    and any third-party origin.</p>
-    <p>With this policy in effect, it can then use the "<code>allow</code>"
-    iframe attribute as usual to grant geolocation to certain frames, but only
-    those frames hosting content from http://example.com or SecureCorp itself
-    will actually be granted the ability to use that API.</p>
+    <p>The header's <a>allowlist</a> permits delegation to SecureCorp's own
+    origin and <code>https://example.com</code>. It excludes
+    <code>https://other.com</code>, so geolocation is disabled in the
+    following iframe even with the <{iframe/allow}> attribute:</p>
+    <pre>&lt;iframe src="https://other.com/map" <a href="#iframe-allow-attribute">allow</a>="geolocation"&gt;&lt;/iframe&gt;</pre>
+    <p>Now suppose the top-level document embeds a same-origin child with
+    no <{iframe/allow}> attribute. The child
+    <a href="#algo-define-inherited-policy-in-container">inherits</a>
+    <code>Enabled</code> for geolocation. The top-level document's allowlist
+    is not copied into the child's [=permissions policy/declared policy=].</p>
+    <p>If the child embeds the same iframe, the
+    <a href="#algo-get-feature-value-for-origin">origin checks</a> use the
+    child's policy. With no geolocation declaration of its own, the child can
+    delegate geolocation to this cross-origin grandchild using
+    <code>allow="geolocation"</code>. Omitting the attribute disables
+    geolocation in the grandchild because the <a>default allowlist</a> is
+    <code>'self'</code>.</p>
+    <p>If the top-level document instead sets
+    <code>allow="geolocation 'none'"</code> on the child's iframe, the child
+    inherits <code>Disabled</code> and cannot delegate geolocation to the
+    grandchild.</p>
   </div>
   <div class="example">
     <p>SecureCorp Inc. restructured its domains and now needs to delegate
