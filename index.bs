@@ -854,17 +854,17 @@ partial interface HTMLIFrameElement {
       related reports.
 
     - <dfn for="PermissionsPolicyViolationReportBody">sourceFile</dfn>: If
-      known, the file where the <a>violation</a> occured, or null otherwise.
+      known, the file where the <a>violation</a> occurred, or null otherwise.
 
     - <dfn for="PermissionsPolicyViolationReportBody">lineNumber</dfn>: If
       known, the line number in
       [=PermissionsPolicyViolationReportBody/sourceFile=] where the
-      <a>violation</a> occured, or null otherwise.
+      <a>violation</a> occurred, or null otherwise.
 
     - <dfn for="PermissionsPolicyViolationReportBody">columnNumber</dfn>: If
       known, the column number in
       [=PermissionsPolicyViolationReportBody/sourceFile=] where the
-      <a>violation</a> occured, or null otherwise.
+      <a>violation</a> occurred, or null otherwise.
 
     - <dfn for="PermissionsPolicyViolationReportBody">disposition</dfn>: A
       string indicating whether the <a>violated</a> permissions policy was
