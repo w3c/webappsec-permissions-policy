@@ -1,6 +1,9 @@
 Allow Layout Animations Policy
 ===========
 
+> [!NOTE]
+> **Historical proposal — archived.** This document is a pre-split Feature Policy proposal for `layout-animations` and does not reflect the current [Permissions Policy](https://w3c.github.io/webappsec-permissions-policy/) specification. Performance and rendering restrictions were moved out of Permissions Policy into [Document Policy](https://github.com/WICG/document-policy) (see [integration.md](../integration.md#considerations-for-behavior-when-disallowed)), and the experimental `layout-animations` implementation was subsequently removed from Chromium.
+
 The 'layout-animations' policy-controlled feature can be used in a document or frame to
 restrict the set of CSS properties which can be animated. This feature is proposed to 
 ensure certain types of animations which *may* lead to layout and potentially heavy CPU

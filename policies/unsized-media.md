@@ -1,5 +1,8 @@
 # Unsized Media Policy Explainer
 
+> [!NOTE]
+> **Historical proposal — archived.** This document is a pre-split Feature Policy proposal for `unsized-media` and does not reflect the current [Permissions Policy](https://w3c.github.io/webappsec-permissions-policy/) specification. Layout and performance restrictions were moved out of Permissions Policy into [Document Policy](https://github.com/WICG/document-policy) (see [WICG/document-policy/policies/unsized-media.md](https://github.com/WICG/document-policy/blob/main/policies/unsized-media.md) and [integration.md](../integration.md#considerations-for-behavior-when-disallowed)), and the experimental `unsized-media` implementation was subsequently removed from Chromium.
+
 loonybear@, last updated: 11/05/2018
 
 <span style="color:#38761d;">Status: available in Chrome behind a flag</span>

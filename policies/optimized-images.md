@@ -1,5 +1,8 @@
 #  Image Policies Explainer
 
+> [!NOTE]
+> **Historical proposal — archived.** This document is a pre-split Feature Policy proposal for image optimization policies (`oversized-images`, `unoptimized-lossy-images`, `unoptimized-lossless-images`) and does not reflect the current [Permissions Policy](https://w3c.github.io/webappsec-permissions-policy/) specification. Performance and resource-budget restrictions were moved out of Permissions Policy into [Document Policy](https://github.com/WICG/document-policy) (see [integration.md](../integration.md#considerations-for-behavior-when-disallowed)), and the experimental implementations were subsequently removed from Chromium.
+
 loonybear@, last updated: 03/27/2019
 
 <span style="color:#38761d;">Status: Draft Proposal

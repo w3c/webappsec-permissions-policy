@@ -1,6 +1,9 @@
 decoding-image-default-sync Policy
 ===========
 
+> [!NOTE]
+> **Historical proposal — archived.** This document is a pre-split Feature Policy proposal for `decoding-image-default-sync` and does not reflect the current [Permissions Policy](https://w3c.github.io/webappsec-permissions-policy/) specification. Document configuration policies of this kind were moved out of Permissions Policy into [Document Policy](https://github.com/WICG/document-policy) (see [integration.md](../integration.md#considerations-for-behavior-when-disallowed)), and this feature was never shipped.
+
 The `decoding-image-default-sync` policy-controlled feature can be used for a main frame or a nested `<iframe>` to override the default behavior of the [`decoding` attribute](https://html.spec.whatwg.org/multipage/embedded-content.html#attr-img-decoding) for images.
 
 What does that mean?
