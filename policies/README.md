@@ -9,20 +9,22 @@ These should be taken as "ideas people are considering building out", and
 comments on all are wholeheartedly encouraged.
 
 Nothing in this directory should be construed as having any kind of effect on
-the core Feature Policy specification. Features here, whether implemented or
+the core Permissions Policy specification. Features here, whether implemented or
 not, should be built on top of that framework.
 
-For details on policies in the [seamless web talk](https://youtu.be/Wi_PhaFdjlo) at Google I/O 2018, please see:
-- [Optimized images](https://github.com/WICG/feature-policy/blob/master/policies/optimized-images.md), which includes:
+> [!NOTE]
+> Most proposals in this directory (including the performance and productivity
+> policies from the [seamless web talk](https://youtu.be/Wi_PhaFdjlo) at Google
+> I/O 2018 listed below) predate the split between Permissions Policy and
+> [Document Policy](https://github.com/WICG/document-policy), are preserved for
+> historical reference only, and are no longer available behind the former
+> `experimental-productivity-features` flag in Chrome.
+
+Historical proposals from the [seamless web talk](https://youtu.be/Wi_PhaFdjlo) at Google I/O 2018:
+- [Optimized images](optimized-images.md), which includes:
   - Modern formats
   - No downscaling
   - Fully compressed
-- [Unsized media](https://github.com/WICG/feature-policy/blob/master/policies/unsized-media.md)
-- [Fast animations](https://github.com/WICG/feature-policy/blob/master/policies/animations.md)
+- [Unsized media](unsized-media.md)
+- [Fast animations](animations.md)
 - [Limiting resource sizes](https://github.com/WICG/transfer-size/blob/master/README.md)
-
-The following policies can be enabled via the `experimental-productivity-features` flag in Chrome dev channel:
-- Unsized media
-- Modern formats
-- No downscaling
-- Fast animations

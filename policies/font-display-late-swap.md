@@ -1,5 +1,8 @@
 # Font Display Late Swap Policy
 
+> [!NOTE]
+> **Historical proposal — archived.** This document is a legacy [Document Policy](https://github.com/WICG/document-policy) proposal written before Document Policy moved to its own repository, and does not reflect the current [Permissions Policy](https://w3c.github.io/webappsec-permissions-policy/) specification (see [integration.md](../integration.md#considerations-for-behavior-when-disallowed)). The experimental `font-display-late-swap` implementation was subsequently removed from Chromium.
+
 ## Objective
 Late loading of webfonts can cause layout instability and late text rendering. By  default, a fallback font gets rendered in place of the webfont which gets replaced when the font loads and causes elements to move depending on the differences between the fallback and the remote font. The objective is to prevent the page elements to move around because of this behavior.
 

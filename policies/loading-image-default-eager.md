@@ -1,6 +1,9 @@
 loading-image-default-eager Policy
 ===========
 
+> [!NOTE]
+> **Historical proposal — archived.** This document is a pre-split Feature Policy proposal for `loading-image-default-eager` and does not reflect the current [Permissions Policy](https://w3c.github.io/webappsec-permissions-policy/) specification. Document configuration policies of this kind were moved out of Permissions Policy into [Document Policy](https://github.com/WICG/document-policy) (see [integration.md](../integration.md#considerations-for-behavior-when-disallowed)), and this feature was never shipped.
+
 The `loading-image-default-eager` policy-controlled feature (the image loading policy counterpart of
 `loading-frame-default-eager`) can be used for a main frame or a nested `<iframe>` to override the default behavior of the
 newly introduced `loading` [attribute](https://github.com/whatwg/html/pull/3752) for images.

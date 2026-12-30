@@ -1,5 +1,8 @@
 # Document Stream Insertion Policy (Dynamic Mark-up)
 
+> [!NOTE]
+> **Historical proposal — archived.** This document is a pre-split Feature Policy proposal for `document-write` and does not reflect the current [Permissions Policy](https://w3c.github.io/webappsec-permissions-policy/) specification. Behavioral and performance restrictions without graceful failure modes were moved out of Permissions Policy into [Document Policy](https://github.com/WICG/document-policy) (see [integration.md](../integration.md#considerations-for-behavior-when-disallowed)), and the experimental `document-write` implementation was subsequently removed from Chromium.
+
 ## Objective
 The API around document stream modification ([dynamic mark-up insertion](https://www.w3.org/TR/2011/WD-html5-author-20110705/apis-in-html-documents.html#dynamic-markup-insertion)), i.e., `document.write`, `document.writeln`, `document.open` and `document.close` 
 are anti-pattern, parser-blocking JavaScript API. The objective of the proposed feature is to limit the usage of this API in websites.
